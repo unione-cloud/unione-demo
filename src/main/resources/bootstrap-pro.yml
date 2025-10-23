@@ -1,0 +1,135 @@
+#============================================
+#
+# Spring config
+#
+#============================================
+spring:
+   #============================================
+   #
+   # Data Source config
+   #
+   #============================================
+   datasource:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://127.0.0.1:3306/unione?serverTimezone=Asia/Shanghai&autoReconnect=true&useUnicode=true&characterEncoding=utf8
+      username: unione
+      password: unione@db
+
+
+   #============================================
+   #
+   # Data Pool Druid Config
+   #
+   #============================================
+      druid:
+         initial-size: 2
+         max-active: 20
+         min-idle: 2
+         max-wait: 60000
+         pool-prepared-statements: true
+         validation-query: select 'x'
+         test-on-borrow: false
+         test-on-return: false
+         test-while-idle: true
+         
+         web-stat-filter:
+            enabled: true
+            url-pattern: /druid
+         stat-view-servlet:
+            login-username: unione
+            login-password: unione@druid
+
+
+   data:
+   #============================================
+   #
+   # Redis Config
+   #
+   #============================================
+      redis:
+         database: 0
+         host: 127.0.0.1
+         port: 6379
+         password: admin
+         timeout: 100s
+         pool:
+            max-active: 10
+            max-wait: -1
+            max-idle: 8
+   #============================================
+   #
+   # Spring Multipart Config
+   #
+   #============================================
+   servlet:
+      multipart:
+         max-file-size: 100MB
+         max-request-size: 1024MB
+
+
+
+#============================================
+#
+# jetcache Config
+#
+#============================================
+jetcache:
+   statIntervalMinutes: 15
+   areaInCacheName: false
+   local:
+      default:
+         type: linkedhashmap
+         keyConvertor: fastjson2
+         limit: 1000
+         expireAfterWriteInMillis: 600000
+         expireAfterAccessInMillis: 300000
+   remote:
+      default:
+         type: redis
+         keyConvertor: fastjson2
+         valueEncoder: java
+         valueDecoder: java
+         poolConfig:
+            minIdle: 5
+            maxIdle: 20
+            maxTotal: 50
+         host: ${spring.data.redis.host}
+         port: ${spring.data.redis.port}
+         password: ${spring.data.redis.password}
+
+      
+#============================================
+#
+# Logging Config
+#
+#============================================      
+logging:
+   level:
+      ROOT: info
+
+
+#============================================
+#
+# security Config
+#
+#============================================ 
+security:
+   captcha:
+      enable: false
+
+
+#============================================
+#
+# Attach Config
+#
+#============================================ 
+attach:
+   file:
+      server:
+         type: minio
+minio:
+   server:
+      url: http://127.0.0.1:9000
+      key: admin
+      secret: admin@123
+

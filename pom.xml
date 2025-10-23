@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>cloud.unione</groupId>
+		<artifactId>unione</artifactId>
+		<version>1.0.0-SNAPSHOT</version>
+	</parent>
+	<artifactId>unione-demo</artifactId>
+	
+	<properties>
+		<unione.version>1.0.0-SNAPSHOT</unione.version>
+	</properties>
+	
+	<dependencies>
+		<!-- unione-web:web层依赖 -->
+		<dependency>
+			<groupId>cloud.unione</groupId>
+			<artifactId>unione-web</artifactId>
+			<version>${unione.version}</version>
+		</dependency>
+		<!-- unione-codegen:代码生成器依赖 -->
+		<dependency>
+			<groupId>cloud.unione</groupId>
+			<artifactId>unione-codegen</artifactId>
+			<version>${unione.version}</version>
+		</dependency>
+
+		<!-- lombok:代码简化工具 -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>${lombok.version}</version>
+			<scope>provided</scope>
+		</dependency>
+
+	</dependencies>
+	
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+	
+</project>
