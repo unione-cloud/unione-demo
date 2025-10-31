@@ -127,9 +127,31 @@ attach:
    file:
       server:
          type: minio
+
 minio:
    server:
       url: http://127.0.0.1:9000
       key: admin
       secret: admin@123
 
+### xxl-job admin address list, such as "http://address" or "http://address01,http://address02"
+xxl:
+   job:
+      admin:
+         addresses: https://online.unione.cloud/job
+         ### xxl-job, access token
+         accessToken: unione-job
+         ### xxl-job timeout by second, default 3s
+         timeout: 5
+      ### xxl-job executor appname
+      executor:
+         appname: unione-demo
+         ### xxl-job executor registry-address: default use address to registry , otherwise use ip:port if address is null
+         address:
+         ### xxl-job executor server-info
+         ip:
+         port: 0
+         ### xxl-job executor log-path
+         logpath: ./log/xxl-job/jobhandler
+         ### xxl-job executor log-retention-days
+         logretentiondays: 30
